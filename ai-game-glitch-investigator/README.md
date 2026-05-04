@@ -502,7 +502,7 @@ Building the confidence scoring formula surfaced a broader lesson about AI hones
 
 ## Demo Video
 
-[Loom demo — add link here]
+[https://drive.google.com/file/d/1ZV0Qre5BbRgqnXObl5cRmkKIHGD4-Efz/view?usp=sharing]
 
 The demo shows:
 1. Interactive mode with a well-described bug report (full 8-step output)
