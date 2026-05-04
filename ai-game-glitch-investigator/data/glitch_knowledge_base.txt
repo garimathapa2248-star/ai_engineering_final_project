@@ -1,0 +1,144 @@
+# AI Game Glitch Investigator — Knowledge Base
+# Format: each entry starts with [BUG_XXX], followed by key: value pairs.
+# Fields used by the retriever: Title, Symptoms, Tags (primary), Cause (secondary).
+# Blank lines and lines starting with # are ignored by the parser.
+
+# ── Section 1: Streamlit / number-guessing game bugs (base project) ─────────
+
+[BUG_001]
+Title: Variable resets on every button click
+Category: state_management
+Symptoms: secret number changes every click, counter resets to zero, score disappears, game restarts itself, variable loses its value on submit
+Cause: The variable is declared as a plain Python variable at the top of the script. Streamlit reruns the entire script from top to bottom on every user interaction, so any local variable is reinitialized to its default each time.
+Solution: Wrap persistent values in st.session_state. Use the pattern: if 'key' not in st.session_state: st.session_state['key'] = initial_value. Read and write through st.session_state['key'] afterward.
+Tags: streamlit, session, state, reset, persistence, rerun, button, click, variable
+
+[BUG_002]
+Title: Hints are inverted — higher says lower and lower says higher
+Category: logic_inversion
+Symptoms: hint is backwards, told to go higher when already too high, told to go lower when already too low, hint lies, wrong direction, misleading feedback, hint reversed
+Cause: The comparison operators or the returned hint strings are swapped. A guess greater than the secret returns the "Too Low" message instead of "Too High", and vice versa.
+Solution: Check the if-else branches in the check_guess function. When guess > secret the message should be "Go LOWER". When guess < secret the message should be "Go HIGHER". Swap the messages or fix the comparison operators.
+Tags: hint, logic, comparison, inversion, higher, lower, direction, feedback, reversed
+
+[BUG_003]
+Title: Two-digit number comparison gives wrong result
+Category: type_mismatch
+Symptoms: 10 says less than 9, comparison breaks for double digits, hint wrong only for larger numbers, weird results above single digits, lexicographic ordering, number ten less than nine
+Cause: The secret number was cast to a string at some point. String comparison is lexicographic, so "10" < "9" because "1" < "9" character by character. This only manifests with numbers that have different digit counts.
+Solution: Ensure both the guess and the secret are integers before comparing. Use int() on both operands. Never cast the secret to str for comparison. Add a regression test for the case where guess=10 and secret=9.
+Tags: string, integer, type, comparison, lexicographic, two-digit, int, cast, convert, number
+
+[BUG_004]
+Title: Old guesses from the previous game still show in history
+Category: history_not_cleared
+Symptoms: history carries over, previous game guesses visible, old entries in list, history grows between games, list not resetting, guesses persist after new game
+Cause: The history list is stored in session state but is never emptied when a new game starts. Only the secret and attempt counter are reset; the list reference persists.
+Solution: In the new game reset block, explicitly set st.session_state.history = [] alongside resetting the other state variables. Do not rely on the list clearing itself.
+Tags: history, list, reset, new game, carry over, session, clear, append, persist
+
+[BUG_005]
+Title: Easy mode has fewer attempts than Hard mode
+Category: attempt_limit
+Symptoms: easy mode ends too quickly, less attempts on easier difficulty, hard mode gives more guesses, difficulty settings backwards, attempt count wrong, inverted difficulty
+Cause: The attempt_limit_map dictionary has the values assigned to the wrong keys. Easy is mapped to a small number like 5 and Hard to a large number like 10, which is the reverse of the intended design.
+Solution: Fix the dictionary so that easier difficulties get more attempts. A reasonable mapping: Easy=10, Normal=8, Hard=5. Double-check all difficulty keys are correctly spelled.
+Tags: attempt, limit, difficulty, easy, hard, normal, map, dictionary, balance, inverted
+
+[BUG_006]
+Title: Range display always shows 1 to 100 regardless of difficulty
+Category: range_error
+Symptoms: info box shows wrong range, always says 1 to 100, range does not change with difficulty, hardcoded range, display inconsistent with actual range, wrong numbers shown
+Cause: The range shown to the user is hardcoded as literal numbers 1 and 100 in the UI string rather than using the variables returned by get_range_for_difficulty().
+Solution: Replace hardcoded literals with the low and high variables. Use an f-string: f"Guess a number between {low} and {high}." Ensure low and high are set by calling get_range_for_difficulty(difficulty) before they are used in any display.
+Tags: range, display, hardcoded, difficulty, info, low, high, ui, label, wrong
+
+[BUG_007]
+Title: Score goes deeply negative after one wrong guess
+Category: score_calculation
+Symptoms: score drops to negative immediately, large point deduction, score decreases too fast, unfair scoring, negative score on first miss, points wrong
+Cause: The scoring formula subtracts too many points per wrong guess, or the multiplier uses the wrong variable. A common mistake is using attempt_number instead of a fixed penalty, causing the deduction to grow with each guess.
+Solution: Review the update_score function. Ensure the penalty for a wrong guess is a small fixed value (e.g., -5 points). Confirm the win bonus uses max(10, 100 - 10 * attempts) so it never produces a negative win reward.
+Tags: score, negative, penalty, deduction, formula, calculation, points, wrong guess, multiplier
+
+[BUG_008]
+Title: Game does not end when attempts run out
+Category: attempt_limit
+Symptoms: can keep guessing after limit reached, game never ends, attempts exceed maximum, status stays as playing, no game over screen, infinite guesses
+Cause: The attempt check compares attempts against the limit but uses the wrong operator or the wrong variable. Common mistake: using attempts < attempt_limit instead of attempts >= attempt_limit, or checking before incrementing the counter.
+Solution: Ensure the attempt counter is incremented first, then check if attempts >= attempt_limit. Set st.session_state.status = 'lost' when the limit is reached. Call st.stop() or use a status guard to prevent further input.
+Tags: attempts, game over, limit, status, lost, end game, counter, check, never ends
+
+[BUG_009]
+Title: Decimal input causes a crash or is silently accepted as wrong
+Category: type_mismatch
+Symptoms: entering 3.5 crashes the game, float input breaks parsing, decimal numbers cause error, non-integer guess not handled, ValueError on decimal
+Cause: The parse_guess function does not handle decimal strings. Calling int("3.5") raises a ValueError because Python cannot directly convert a decimal string to int without going through float first.
+Solution: In parse_guess, check if the input contains a decimal point. If so, convert with int(float(raw)) to truncate the decimal. Wrap the entire conversion in a try-except ValueError to handle all other invalid inputs gracefully.
+Tags: decimal, float, int, parse, input, crash, ValueError, validation, error
+
+[BUG_010]
+Title: New game button does not reset the game status
+Category: state_management
+Symptoms: after losing you cannot play again, new game button does nothing, game stays in lost or won state, start new game broken, still shows game over after reset, stuck
+Cause: The new game reset block resets the secret and attempts but forgets to reset st.session_state.status back to 'playing'. The game loop checks status at the top and calls st.stop() if it is not 'playing', so the game never resumes.
+Solution: Add st.session_state.status = 'playing' to the new game reset block alongside all other state resets. Then call st.rerun() so the UI refreshes immediately.
+Tags: new game, reset, status, playing, lost, won, rerun, stuck, button
+
+# ── Section 2: General game bug categories ───────────────────────────────────
+
+[BUG_011]
+Title: Sprites or textures flickering on screen
+Category: graphics_glitch
+Symptoms: sprites flicker, texture flashing, visual artifacts, images disappearing and reappearing, screen tearing, render glitch, graphics stutter, flickering textures, blinking objects
+Cause: Two objects are drawn at the same depth (z-fighting), the render loop updates visuals before the game state is stable, or the frame buffer is cleared at the wrong time. In web or canvas games this can also happen when the draw call fires before the image has fully loaded.
+Solution: Assign distinct z-index or layer values to overlapping objects. Ensure all assets are fully loaded before the first draw call. Move rendering to happen after all state updates are complete within the same frame. Use requestAnimationFrame or the engine's built-in render loop rather than manual setInterval calls.
+Tags: flicker, texture, sprite, render, graphics, z-fighting, depth, canvas, draw, visual, artifact
+
+[BUG_012]
+Title: Character clips through walls or falls through the floor
+Category: physics_bug
+Symptoms: player passes through solid objects, clipping through walls, falls through floor, character goes inside geometry, collision not detected, walk through walls, phasing through terrain
+Cause: The collision detection runs too infrequently relative to the object's speed (tunneling), or the collision shapes do not match the visible geometry. Fast-moving objects can skip over thin walls in a single frame because the physics step only checks start and end positions, not the path between them.
+Solution: Use continuous collision detection (CCD) for fast-moving objects. Ensure collider shapes are aligned with visible meshes. Reduce the physics timestep or clamp maximum velocity so objects cannot move further than one collider width per frame.
+Tags: collision, physics, clipping, wall, floor, geometry, tunneling, CCD, solid, pass through
+
+[BUG_013]
+Title: Save file is corrupted or progress is lost after restarting
+Category: save_load_bug
+Symptoms: save file corrupted, progress lost on restart, load fails, game resets to beginning, saved data missing, file not found, save broken, cannot load game, data wiped
+Cause: The save operation was interrupted before completing (power loss, crash), the save file was written with an incompatible schema after an update, or the file path differs between the save and load calls (e.g. relative vs. absolute path mismatch).
+Solution: Write save data to a temporary file first, then rename it atomically so a failed write never corrupts the existing save. Validate the schema on load and migrate old formats. Use the same absolute or platform-specific path resolution for both save and load operations.
+Tags: save, load, file, corrupt, progress, lost, serialization, json, data, persist, restart
+
+[BUG_014]
+Title: Game drops frames or stutters during gameplay
+Category: performance_issue
+Symptoms: low FPS, lag, stuttering, frame drops, game slows down, performance degrades over time, memory leak, garbage collection pause, hitching, freezing briefly
+Cause: Expensive work (asset loading, pathfinding, physics simulation) is running on the main thread and blocking the render loop. A memory leak causes GC pauses that grow over time. Too many draw calls or unoptimized shaders strain the GPU.
+Solution: Move heavy work off the main thread using workers or coroutines. Profile with the browser or engine's built-in profiler to find the hotspot. Pool frequently created and destroyed objects to reduce GC pressure. Batch draw calls and use sprite atlases to reduce per-frame overhead.
+Tags: performance, FPS, lag, stutter, frame drop, memory leak, GC, thread, optimization, slow, freeze
+
+[BUG_015]
+Title: Multiplayer players are out of sync with each other
+Category: networking_bug
+Symptoms: desync, players see different game states, lag, ghost positions, rubberbanding, opponent teleports, actions not registering on other clients, multiplayer broken
+Cause: Game state is computed independently on each client without authoritative reconciliation. Network packets arrive out of order or are dropped, and the client does not handle these cases. Floating-point arithmetic produces different results across machines when physics or AI use non-deterministic operations.
+Solution: Use a server-authoritative model where the server owns game state and clients send inputs only. Implement client-side prediction with server reconciliation for responsive feel. Use fixed-point arithmetic or lock step simulation to ensure determinism across clients.
+Tags: multiplayer, desync, network, lag, sync, client, server, packet, rubberbanding, online, state
+
+[BUG_016]
+Title: HUD or score display does not update after an event
+Category: ui_bug
+Symptoms: score not updating on screen, HUD frozen, UI shows wrong value, display stale, health bar not changing, counter stuck, label not refreshing, wrong number shown in UI
+Cause: The UI element is bound to a variable that is updated in memory but the render or binding step that pushes the new value to the display element is never called. In immediate-mode UIs this happens when the draw call is inside an early-return branch that is skipped.
+Solution: Ensure the variable and its display element share the same reference or that an explicit update/repaint call is made after every state change. In event-driven UIs, fire the appropriate change event. In Streamlit, check that the widget is not inside a branch that skips rerendering.
+Tags: UI, HUD, display, score, label, update, refresh, binding, stale, wrong value, counter
+
+[BUG_017]
+Title: Sound effect loops indefinitely or does not play at all
+Category: audio_bug
+Symptoms: audio loops forever, sound stuck, music does not stop, no sound, audio cuts out, wrong sound plays, audio glitch, sound effect missing, background music repeats endlessly
+Cause: The audio clip is configured with loop=True when it should play once, the stop() call is never reached due to a missing condition, or the audio context is suspended by the browser before the first user interaction (autoplay policy blocks sound until a gesture occurs).
+Solution: Set loop=False for one-shot sound effects. Call audio.stop() or audio.currentTime = 0 before replaying a clip to avoid layering. For browser games, resume the AudioContext inside a user interaction handler (click or keypress) before playing any sounds.
+Tags: audio, sound, music, loop, play, stop, browser, autoplay, audio context, clip, silent

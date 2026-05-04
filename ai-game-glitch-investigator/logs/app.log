@@ -1,0 +1,269 @@
+2026-04-29 19:47:22,067 [INFO] GlitchAgent initialized | model=claude-haiku-4-5-20251001 | kb_entries=17
+2026-04-29 19:50:37,316 [INFO] GlitchAgent initialized | model=claude-haiku-4-5-20251001 | kb_entries=17
+2026-04-29 19:57:55,883 [INFO] GlitchAgent initialized | model=claude-haiku-4-5-20251001 | kb_entries=17
+2026-04-29 19:58:13,898 [INFO] HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 401 Unauthorized"
+2026-04-29 19:58:13,901 [WARNING] Classification API call failed
+Traceback (most recent call last):
+  File "C:\Users\garim\Desktop\codepath projects\ai_engineering_final_project\ai-game-glitch-investigator\glitch_agent.py", line 258, in _classify
+    response = self.client.messages.create(
+        model=self.model,
+    ...<3 lines>...
+        ],
+    )
+  File "C:\Users\garim\AppData\Local\Programs\Python\Python313\Lib\site-packages\anthropic\_utils\_utils.py", line 268, in wrapper
+    return func(*args, **kwargs)
+  File "C:\Users\garim\AppData\Local\Programs\Python\Python313\Lib\site-packages\anthropic\resources\messages\messages.py", line 991, in create
+    return self._post(
+           ~~~~~~~~~~^
+        "/v1/messages",
+        ^^^^^^^^^^^^^^^
+    ...<30 lines>...
+        stream_cls=Stream[RawMessageStreamEvent],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\garim\AppData\Local\Programs\Python\Python313\Lib\site-packages\anthropic\_base_client.py", line 1368, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\garim\AppData\Local\Programs\Python\Python313\Lib\site-packages\anthropic\_base_client.py", line 1141, in request
+    raise self._make_status_error_from_response(err.response) from None
+anthropic.AuthenticationError: Error code: 401 - {'type': 'error', 'error': {'type': 'authentication_error', 'message': 'invalid x-api-key'}, 'request_id': 'req_011CaYyBJYNouv7Whgyw4zL3'}
+2026-04-29 19:58:14,016 [INFO] HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 401 Unauthorized"
+2026-04-29 19:58:14,018 [ERROR] Claude API error during investigation
+Traceback (most recent call last):
+  File "C:\Users\garim\Desktop\codepath projects\ai_engineering_final_project\ai-game-glitch-investigator\glitch_agent.py", line 164, in investigate
+    response = self.client.messages.create(
+        model=self.model,
+        max_tokens=500,
+        messages=[{"role": "user", "content": prompt}],
+    )
+  File "C:\Users\garim\AppData\Local\Programs\Python\Python313\Lib\site-packages\anthropic\_utils\_utils.py", line 268, in wrapper
+    return func(*args, **kwargs)
+  File "C:\Users\garim\AppData\Local\Programs\Python\Python313\Lib\site-packages\anthropic\resources\messages\messages.py", line 991, in create
+    return self._post(
+           ~~~~~~~~~~^
+        "/v1/messages",
+        ^^^^^^^^^^^^^^^
+    ...<30 lines>...
+        stream_cls=Stream[RawMessageStreamEvent],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\garim\AppData\Local\Programs\Python\Python313\Lib\site-packages\anthropic\_base_client.py", line 1368, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\garim\AppData\Local\Programs\Python\Python313\Lib\site-packages\anthropic\_base_client.py", line 1141, in request
+    raise self._make_status_error_from_response(err.response) from None
+anthropic.AuthenticationError: Error code: 401 - {'type': 'error', 'error': {'type': 'authentication_error', 'message': 'invalid x-api-key'}, 'request_id': 'req_011CaYyBKBaQcfgYxzJvriE8'}
+2026-04-29 19:58:14,179 [INFO] Investigation logged | category=unknown confidence=0.0 guardrail=True
+2026-04-29 19:58:25,151 [INFO] HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 401 Unauthorized"
+2026-04-29 19:58:25,152 [WARNING] Classification API call failed
+Traceback (most recent call last):
+  File "C:\Users\garim\Desktop\codepath projects\ai_engineering_final_project\ai-game-glitch-investigator\glitch_agent.py", line 258, in _classify
+    response = self.client.messages.create(
+        model=self.model,
+    ...<3 lines>...
+        ],
+    )
+  File "C:\Users\garim\AppData\Local\Programs\Python\Python313\Lib\site-packages\anthropic\_utils\_utils.py", line 268, in wrapper
+    return func(*args, **kwargs)
+  File "C:\Users\garim\AppData\Local\Programs\Python\Python313\Lib\site-packages\anthropic\resources\messages\messages.py", line 991, in create
+    return self._post(
+           ~~~~~~~~~~^
+        "/v1/messages",
+        ^^^^^^^^^^^^^^^
+    ...<30 lines>...
+        stream_cls=Stream[RawMessageStreamEvent],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\garim\AppData\Local\Programs\Python\Python313\Lib\site-packages\anthropic\_base_client.py", line 1368, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\garim\AppData\Local\Programs\Python\Python313\Lib\site-packages\anthropic\_base_client.py", line 1141, in request
+    raise self._make_status_error_from_response(err.response) from None
+anthropic.AuthenticationError: Error code: 401 - {'type': 'error', 'error': {'type': 'authentication_error', 'message': 'invalid x-api-key'}, 'request_id': 'req_011CaYyC8rzFv3n6EXL2QsXm'}
+2026-04-29 19:58:25,320 [INFO] HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 401 Unauthorized"
+2026-04-29 19:58:25,321 [ERROR] Claude API error during investigation
+Traceback (most recent call last):
+  File "C:\Users\garim\Desktop\codepath projects\ai_engineering_final_project\ai-game-glitch-investigator\glitch_agent.py", line 164, in investigate
+    response = self.client.messages.create(
+        model=self.model,
+        max_tokens=500,
+        messages=[{"role": "user", "content": prompt}],
+    )
+  File "C:\Users\garim\AppData\Local\Programs\Python\Python313\Lib\site-packages\anthropic\_utils\_utils.py", line 268, in wrapper
+    return func(*args, **kwargs)
+  File "C:\Users\garim\AppData\Local\Programs\Python\Python313\Lib\site-packages\anthropic\resources\messages\messages.py", line 991, in create
+    return self._post(
+           ~~~~~~~~~~^
+        "/v1/messages",
+        ^^^^^^^^^^^^^^^
+    ...<30 lines>...
+        stream_cls=Stream[RawMessageStreamEvent],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\garim\AppData\Local\Programs\Python\Python313\Lib\site-packages\anthropic\_base_client.py", line 1368, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\garim\AppData\Local\Programs\Python\Python313\Lib\site-packages\anthropic\_base_client.py", line 1141, in request
+    raise self._make_status_error_from_response(err.response) from None
+anthropic.AuthenticationError: Error code: 401 - {'type': 'error', 'error': {'type': 'authentication_error', 'message': 'invalid x-api-key'}, 'request_id': 'req_011CaYyC9PVNPS1HVnDc8ZjV'}
+2026-04-29 19:58:25,335 [INFO] Investigation logged | category=unknown confidence=0.0 guardrail=True
+2026-04-29 20:01:38,736 [INFO] GlitchAgent initialized | model=claude-haiku-4-5-20251001 | kb_entries=17
+2026-04-29 20:02:15,220 [INFO] HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 401 Unauthorized"
+2026-04-29 20:02:15,226 [WARNING] Classification API call failed
+Traceback (most recent call last):
+  File "C:\Users\garim\Desktop\codepath projects\ai_engineering_final_project\ai-game-glitch-investigator\glitch_agent.py", line 258, in _classify
+    response = self.client.messages.create(
+        model=self.model,
+    ...<3 lines>...
+        ],
+    )
+  File "C:\Users\garim\AppData\Local\Programs\Python\Python313\Lib\site-packages\anthropic\_utils\_utils.py", line 268, in wrapper
+    return func(*args, **kwargs)
+  File "C:\Users\garim\AppData\Local\Programs\Python\Python313\Lib\site-packages\anthropic\resources\messages\messages.py", line 991, in create
+    return self._post(
+           ~~~~~~~~~~^
+        "/v1/messages",
+        ^^^^^^^^^^^^^^^
+    ...<30 lines>...
+        stream_cls=Stream[RawMessageStreamEvent],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\garim\AppData\Local\Programs\Python\Python313\Lib\site-packages\anthropic\_base_client.py", line 1368, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\garim\AppData\Local\Programs\Python\Python313\Lib\site-packages\anthropic\_base_client.py", line 1141, in request
+    raise self._make_status_error_from_response(err.response) from None
+anthropic.AuthenticationError: Error code: 401 - {'type': 'error', 'error': {'type': 'authentication_error', 'message': 'invalid x-api-key'}, 'request_id': 'req_011CaYyV6CirCUKV9UcWukQg'}
+2026-04-29 20:02:15,693 [INFO] HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 401 Unauthorized"
+2026-04-29 20:02:15,697 [ERROR] Claude API error during investigation
+Traceback (most recent call last):
+  File "C:\Users\garim\Desktop\codepath projects\ai_engineering_final_project\ai-game-glitch-investigator\glitch_agent.py", line 164, in investigate
+    response = self.client.messages.create(
+        model=self.model,
+        max_tokens=500,
+        messages=[{"role": "user", "content": prompt}],
+    )
+  File "C:\Users\garim\AppData\Local\Programs\Python\Python313\Lib\site-packages\anthropic\_utils\_utils.py", line 268, in wrapper
+    return func(*args, **kwargs)
+  File "C:\Users\garim\AppData\Local\Programs\Python\Python313\Lib\site-packages\anthropic\resources\messages\messages.py", line 991, in create
+    return self._post(
+           ~~~~~~~~~~^
+        "/v1/messages",
+        ^^^^^^^^^^^^^^^
+    ...<30 lines>...
+        stream_cls=Stream[RawMessageStreamEvent],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\garim\AppData\Local\Programs\Python\Python313\Lib\site-packages\anthropic\_base_client.py", line 1368, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\garim\AppData\Local\Programs\Python\Python313\Lib\site-packages\anthropic\_base_client.py", line 1141, in request
+    raise self._make_status_error_from_response(err.response) from None
+anthropic.AuthenticationError: Error code: 401 - {'type': 'error', 'error': {'type': 'authentication_error', 'message': 'invalid x-api-key'}, 'request_id': 'req_011CaYyV74pMsv59cUmW4FJF'}
+2026-04-29 20:02:15,734 [INFO] Investigation logged | category=unknown confidence=0.0 guardrail=True
+2026-04-29 20:07:49,066 [INFO] GlitchAgent initialized | model=claude-haiku-4-5-20251001 | kb_entries=17
+2026-04-29 20:07:52,656 [WARNING] Rejected input: Report is too short (2 chars). Please describe the bug in more detail.
+2026-04-29 20:07:52,671 [INFO] Investigation logged | category=unknown confidence=0.0 guardrail=False
+2026-04-29 20:08:11,146 [INFO] HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 400 Bad Request"
+2026-04-29 20:08:11,149 [WARNING] Classification API call failed
+Traceback (most recent call last):
+  File "C:\Users\garim\Desktop\codepath projects\ai_engineering_final_project\ai-game-glitch-investigator\glitch_agent.py", line 258, in _classify
+    response = self.client.messages.create(
+        model=self.model,
+    ...<3 lines>...
+        ],
+    )
+  File "C:\Users\garim\AppData\Local\Programs\Python\Python313\Lib\site-packages\anthropic\_utils\_utils.py", line 268, in wrapper
+    return func(*args, **kwargs)
+  File "C:\Users\garim\AppData\Local\Programs\Python\Python313\Lib\site-packages\anthropic\resources\messages\messages.py", line 991, in create
+    return self._post(
+           ~~~~~~~~~~^
+        "/v1/messages",
+        ^^^^^^^^^^^^^^^
+    ...<30 lines>...
+        stream_cls=Stream[RawMessageStreamEvent],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\garim\AppData\Local\Programs\Python\Python313\Lib\site-packages\anthropic\_base_client.py", line 1368, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\garim\AppData\Local\Programs\Python\Python313\Lib\site-packages\anthropic\_base_client.py", line 1141, in request
+    raise self._make_status_error_from_response(err.response) from None
+anthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011CaYywKvT3UTRqiCMVyDhY'}
+2026-04-29 20:08:11,302 [INFO] HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 400 Bad Request"
+2026-04-29 20:08:11,303 [ERROR] Claude API error during investigation
+Traceback (most recent call last):
+  File "C:\Users\garim\Desktop\codepath projects\ai_engineering_final_project\ai-game-glitch-investigator\glitch_agent.py", line 164, in investigate
+    response = self.client.messages.create(
+        model=self.model,
+        max_tokens=500,
+        messages=[{"role": "user", "content": prompt}],
+    )
+  File "C:\Users\garim\AppData\Local\Programs\Python\Python313\Lib\site-packages\anthropic\_utils\_utils.py", line 268, in wrapper
+    return func(*args, **kwargs)
+  File "C:\Users\garim\AppData\Local\Programs\Python\Python313\Lib\site-packages\anthropic\resources\messages\messages.py", line 991, in create
+    return self._post(
+           ~~~~~~~~~~^
+        "/v1/messages",
+        ^^^^^^^^^^^^^^^
+    ...<30 lines>...
+        stream_cls=Stream[RawMessageStreamEvent],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\garim\AppData\Local\Programs\Python\Python313\Lib\site-packages\anthropic\_base_client.py", line 1368, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\garim\AppData\Local\Programs\Python\Python313\Lib\site-packages\anthropic\_base_client.py", line 1141, in request
+    raise self._make_status_error_from_response(err.response) from None
+anthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011CaYywLg6e9SMjNRTVReb1'}
+2026-04-29 20:08:11,313 [INFO] Investigation logged | category=unknown confidence=0.0 guardrail=True
+2026-04-29 20:35:53,912 [INFO] GlitchAgent initialized | model=local-rag-rule-agent | kb_entries=17
+2026-04-29 20:37:08,520 [WARNING] Rejected input: Report is too short (10 chars). Please describe the bug in more detail.
+2026-04-29 20:37:08,583 [INFO] Investigation logged | category=unknown confidence=0.0 guardrail=False
+2026-04-29 20:37:14,719 [WARNING] Rejected input: Report is too short (8 chars). Please describe the bug in more detail.
+2026-04-29 20:37:14,764 [INFO] Investigation logged | category=unknown confidence=0.0 guardrail=False
+2026-04-29 20:37:24,316 [WARNING] Rejected input: Report is too vague. Use at least four words to describe what you observed.
+2026-04-29 20:37:24,379 [INFO] Investigation logged | category=unknown confidence=0.0 guardrail=False
+2026-04-29 20:37:38,272 [WARNING] Rejected input: This does not appear to describe a game bug. Please describe a specific issue you observed while playing or coding the game.
+2026-04-29 20:37:38,414 [INFO] Investigation logged | category=unknown confidence=0.0 guardrail=False
+2026-04-29 20:38:13,865 [WARNING] Low-confidence diagnosis. Confidence: 0.35
+2026-04-29 20:38:13,886 [INFO] Investigation logged | category=state_management confidence=0.35 guardrail=True
+2026-05-03 11:36:33,634 [INFO] GlitchAgent initialized | model=local-rag-rule-agent | kb_entries=17
+2026-05-03 11:37:15,326 [WARNING] Rejected input: Report is too short (11 chars). Describe what you observed in at least a sentence.
+2026-05-03 11:37:15,370 [INFO] Investigation logged | status=needs_revision | category=unknown | confidence=0.0 | guardrail=False
+2026-05-03 11:41:02,256 [WARNING] Low-confidence diagnosis: confidence=0.00 category=state_management
+2026-05-03 11:41:02,340 [INFO] Investigation logged | status=low_confidence | category=state_management | confidence=0.0 | guardrail=True
+2026-05-03 11:55:11,080 [INFO] GlitchAgent initialized | model=local-rag-rule-agent | kb_entries=17
+2026-05-03 11:56:14,801 [INFO] Investigation logged | status=completed | category=state_management | confidence=0.4 | guardrail=True
+2026-05-03 13:02:23,528 [INFO] GlitchAgent initialized | model=local-rag-rule-agent | kb_entries=17
+2026-05-03 13:02:47,890 [WARNING] Rejected input: Report is too short (11 chars). Describe what you observed in at least a sentence.
+2026-05-03 13:02:47,899 [INFO] Investigation logged | status=needs_revision | category=unknown | confidence=0.0 | guardrail=False
+2026-05-03 13:02:56,611 [WARNING] Rejected input: Report is too vague. Use at least four words to describe what you observed.
+2026-05-03 13:02:56,633 [INFO] Investigation logged | status=needs_revision | category=unknown | confidence=0.0 | guardrail=False
+2026-05-03 13:03:41,081 [INFO] Investigation logged | status=completed | category=state_management | confidence=0.4 | guardrail=True
+2026-05-04 00:57:19,800 [INFO] GlitchAgent initialized | model=local-rag-rule-agent | kb_entries=17
+2026-05-04 00:58:51,553 [WARNING] Rejected input: Report is too short (11 chars). Describe what you observed in at least a sentence.
+2026-05-04 00:58:51,620 [INFO] Investigation logged | status=needs_revision | category=unknown | confidence=0.0 | guardrail=False
+2026-05-04 01:01:02,613 [WARNING] Rejected input: Report is too short (11 chars). Describe what you observed in at least a sentence.
+2026-05-04 01:01:02,666 [INFO] Investigation logged | status=needs_revision | category=unknown | confidence=0.0 | guardrail=False
+2026-05-04 01:01:19,855 [WARNING] Rejected input: Report is too vague. Use at least four words to describe what you observed.
+2026-05-04 01:01:19,935 [INFO] Investigation logged | status=needs_revision | category=unknown | confidence=0.0 | guardrail=False
+2026-05-04 01:01:48,502 [INFO] Investigation logged | status=completed | category=state_management | confidence=0.4 | guardrail=True
+2026-05-04 01:09:49,032 [WARNING] Rejected input: Report is too short (11 chars). Describe what you observed in at least a sentence.
+2026-05-04 01:09:49,084 [INFO] Investigation logged | status=needs_revision | category=unknown | confidence=0.0 | guardrail=False
+2026-05-04 01:09:59,354 [WARNING] Rejected input: Report is too vague. Use at least four words to describe what you observed.
+2026-05-04 01:09:59,398 [INFO] Investigation logged | status=needs_revision | category=unknown | confidence=0.0 | guardrail=False
+2026-05-04 01:10:33,046 [INFO] Investigation logged | status=completed | category=state_management | confidence=0.4 | guardrail=True
+2026-05-04 01:15:29,102 [WARNING] Rejected input: Report is too short (11 chars). Describe what you observed in at least a sentence.
+2026-05-04 01:15:29,174 [INFO] Investigation logged | status=needs_revision | category=unknown | confidence=0.0 | guardrail=False
+2026-05-04 01:15:44,123 [WARNING] Rejected input: Report is too vague. Use at least four words to describe what you observed.
+2026-05-04 01:15:44,188 [INFO] Investigation logged | status=needs_revision | category=unknown | confidence=0.0 | guardrail=False
+2026-05-04 01:16:19,016 [INFO] Investigation logged | status=completed | category=state_management | confidence=0.4 | guardrail=True
